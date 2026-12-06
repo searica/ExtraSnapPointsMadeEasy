@@ -39,16 +39,21 @@ internal class SnapModeManager
     /// </summary>
     private static readonly List<Transform> TempSourceSnapPoints = new();
 
+    internal static Transform CurrentSourceSnapPoint;
+
     /// <summary>
     /// Re-usable list for target snap points to avoid allocating a list every frame.
     /// Clear this list before reading snap points into it!
     /// </summary>
     private static readonly List<Transform> TempTargetSnapPoints = new();
 
+    internal static Transform CurrentTargetSnapPoint;
+
     internal static bool IsAutoSnapMode => CurrentSnapMode == SnapMode.Auto;
     internal static bool IsManualPlusSnapMode => CurrentSnapMode == SnapMode.ManualPlus;
     internal static bool IsManualSnapMode => CurrentSnapMode == SnapMode.Manual;
     internal static bool IsGridSnapMode => CurrentSnapMode == SnapMode.Grid;
+
 
     internal static float GetCurrentGridPrecision() => CurrentGridPrecisionValue;
 
@@ -245,11 +250,11 @@ internal class SnapModeManager
 
    
         PrevTargetSnapCounter = CurrentTargetSnapCounter;
-        TryUpdateSourceSnapPoint(player, sourcePiece, out Transform sourceSnap);
-        TryUpdateTargetSnapPoint(player, targetPiece, out Transform targetSnap);
+        TryUpdateSourceSnapPoint(player, sourcePiece, out CurrentSourceSnapPoint);
+        TryUpdateTargetSnapPoint(player, targetPiece, out CurrentTargetSnapPoint);
 
         // adjust placement ghost position based on the difference between sourceSnap and targetSnap
-        player.m_placementGhost.transform.position += targetSnap.position - sourceSnap.position;
+        player.m_placementGhost.transform.position += CurrentTargetSnapPoint.position - CurrentSourceSnapPoint.position;
     }
 
     private static bool TryUpdateSourceSnapPoint(Player player, Piece sourcePiece, out Transform sourceSnap)

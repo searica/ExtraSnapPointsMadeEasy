@@ -956,7 +956,24 @@ internal class ExtraSnapsAdder
                     }
                 }
                 return CreateNamedSnapPoints(pts);
-      
+
+            /* Vanilla Bug Fixes */
+            case "ashwood_stair":
+                try
+                {
+                    // fix the top and bottom snap points actually being centered rather than offset to the edge.
+                    Transform snapPoint = prefab.transform.Find("$hud_snappoint_top 1");
+                    snapPoint.localPosition = new Vector3(-0.5f, snapPoint.localPosition.y, snapPoint.localPosition.z);
+            
+                    snapPoint = prefab.transform.Find("$hud_snappoint_bottom 1");
+                    snapPoint.localPosition = new Vector3(-0.5f, snapPoint.localPosition.y, snapPoint.localPosition.z);
+                }
+                catch
+                {
+                    Log.LogWarning($"Failed to patch snap points for {prefab.name}");
+                }
+                
+                return GetCalculatedSnapPointsOrEmpty(prefab);
 
             default:
                 return GetCalculatedSnapPointsOrEmpty(prefab);

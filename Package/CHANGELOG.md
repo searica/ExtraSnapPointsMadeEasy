@@ -5,6 +5,14 @@
 			<th align="center">Notes</th>
 		</tr>
 		<tr>
+			<td align="center">2.3.0</td>
+			<td align="left">
+				<ul>
+					<li>Added a public API to allow other mods to access the currently selected manual snap points and trigger updates to which pieces have extra snap points added.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
 			<td align="center">2.2.0</td>
 			<td align="left">
 				<ul>

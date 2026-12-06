@@ -250,16 +250,6 @@ internal sealed class ExtraSnapsPlugin : BaseUnityPlugin
         if (!ShouldUpdateExtraSnaps) { ShouldUpdateExtraSnaps = true; }
     }
 
-    /// <summary>
-    ///     Public API so other mods can rescan piece tables and add
-    ///     extra snap points after dynamically adding/removing pieces
-    ///     from piece tables.
-    /// </summary>
-    public void ReInitExtraSnapPoints()
-    {
-        string msg = $"External mod triggered a re-initialization, adding extra snap points";
-        ExtraSnapsAdder.AddExtraSnapPoints(msg, true);
-    }
 
     private void GridSnapListChanged(object o, EventArgs e)
     {

@@ -135,7 +135,7 @@ internal class ExtraSnapsAdder
 
     private static NamedSnapPoint[] GetExtraSnapPointsFor(GameObject prefab)
     {
-        ConfigEntry<bool> prefabConfig = ExtraSnapsPlugin.Instance.LoadConfig(prefab);
+        ConfigEntry<bool> prefabConfig = ExtraSnapsPlugin.Instance.LoadPrefabConfig(prefab);
         if (!prefabConfig.Value)
         {
             return Empty; // skip adding snap points if not enabled

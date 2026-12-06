@@ -228,7 +228,7 @@ internal sealed class ExtraSnapsPlugin : BaseUnityPlugin
         EnableTerrainOpSnapPoints.SettingChanged += SnapSettingChanged;
     }
 
-    internal ConfigEntry<bool> LoadConfig(GameObject gameObject)
+    internal ConfigEntry<bool> LoadPrefabConfig(GameObject gameObject)
     {
         ConfigEntry<bool> prefabConfig = Config.BindConfigInOrder(
             PrefabSnapSettings,
@@ -236,8 +236,12 @@ internal sealed class ExtraSnapsPlugin : BaseUnityPlugin
             true,
             "Set to true/enabled to enable snap points for this prefab and false/disabled to disable them."
         );
-        prefabConfig.SettingChanged += SnapSettingChanged;
-        SnapPointSettings[gameObject.name] = prefabConfig;
+
+        if (!SnapPointSettings.ContainsKey(gameObject.name))
+        {
+            SnapPointSettings[gameObject.name] = prefabConfig;
+            prefabConfig.SettingChanged += SnapSettingChanged;
+        }
         return prefabConfig;
     }
 
